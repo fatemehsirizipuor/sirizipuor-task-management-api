@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Fatemeh Sirizi Task Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"fatemeh\",\"email\":\"fatemeh@example.com\",\"password\":\"Choose-A-Strong-Password-123!\"}"
+        }
+      }
+    },
+    {
+      "name": "Obtain token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/token/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"fatemeh\",\"password\":\"Choose-A-Strong-Password-123!\"}"
+        }
+      }
+    },
+    {
+      "name": "List tasks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/tasks/"
+      }
+    }
+  ]
+}
